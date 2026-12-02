@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+
+<title>Shraddhanand House | Sports Gallery</title>
+
+<style>
+:root {
+  --bg: #0b1120;
+  --panel: #131d30;
+  --text: #f4f7ff;
+  --muted: #a7b2c7;
+  --accent: #f5b942;
+  --border: rgba(255,255,255,.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button, input {
+  font: inherit;
+}
+
+.hero {
+  min-height: 290px;
+  padding: 55px 20px 40px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top, #273b5c 0%, transparent 65%),
+    linear-gradient(135deg, #111827, #182640);
+  border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 15px 0 10px;
+  font-size: clamp(32px, 7vw, 65px);
+  letter-spacing: 2px;
+  line-height: 1.1;
+}
+
+.hero p {
+  color: var(--muted);
+  margin: 12px auto;
+  line-height: 1.6;
+}
+
+.hero-line {
+  width: 65px;
+  height: 4px;
+  margin: 22px auto 0;
+  border-radius: 10px;
+  background: var(--accent);
+}
+
+main {
+  max-width: 1500px;
+  padding: 28px 20px 55px;
+  margin: auto;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+  align-items: center;
+}
+
+#search {
+  min-width: 0;
+  flex: 1;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  outline: none;
+}
+
+#search:focus {
+  border-color: var(--accent);
+}
+
+.action {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 15px;
+  color: var(--text);
+  background: var(--panel);
+  text-decoration: none;
+  transition: .2s;
+}
+
+.action:hover {
+  border-color: var(--accent);
+}
+
+.action:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 22px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.photo-card {
+  overflow: hidden;
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: transform .2s, border-color .2s;
+}
+
+.photo-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245,185,66,.65);
+}
+
+.photo-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  cursor: zoom-in;
+  background: #080d17;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.photo-open img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s;
+}
+
+.photo-card:hover .photo-open img {
+  transform: scale(1.045);
+}
+
+.photo-info {
+  padding: 12px;
+}
+
+.photo-name {
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  margin-bottom: 10px;
+}
+
+.download {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  text-align: center;
+  background: rgba(245,185,66,.12);
+  border: 1px solid rgba(245,185,66,.35);
+  color: var(--accent);
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.download:hover {
+  background: var(--accent);
+  color: #111827;
+}
+
+.status {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 55px 15px;
+  color: var(--muted);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.status strong {
+  color: var(--text);
+  display: block;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  padding: 25px 15px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.viewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(3,7,15,.97);
+  align-items: center;
+  justify-content: center;
+  padding: 70px 15px 25px;
+}
+
+.viewer.active {
+  display: flex;
+}
+
+.viewer-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.viewer img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.viewer-top {
+  position: absolute;
+  top: 12px;
+  left: 15px;
+  right: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.viewer-name {
+  color: white;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.viewer-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.viewer .action {
+  background: #202b3d;
+}
+
+@media (max-width: 1050px) {
+  #gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  #gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  main {
+    padding: 20px 12px 35px;
+  }
+
+  .hero {
+    min-height: 245px;
+    padding-top: 45px;
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+  }
+
+  #search {
+    flex-basis: 100%;
+  }
+
+  .action {
+    padding: 10px 12px;
+  }
+
+  .photo-info {
+    padding: 9px;
+  }
+
+  .download {
+    padding: 9px 5px;
+  }
+
+  .viewer-top {
+    left: 10px;
+    right: 10px;
+    gap: 6px;
+  }
+
+  .viewer-actions {
+    gap: 5px;
+  }
+
+  .viewer .action {
+    padding: 9px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  #gallery {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="eyebrow">DAV Gyanodaya Vidya Mandir</div>
+  <h1>SHRADDHANAND HOUSE</h1>
+  <p>Annual Sports Meet 2026–27</p>
+  <p>Strength • Unity • Excellence</p>
+  <div class="hero-line"></div>
+</header>
+
+<main>
+  <div class="toolbar">
+    <input
+      type="search"
+      id="search"
+      placeholder="Search photos by filename..."
+      aria-label="Search photos"
+    >
+
+    <button class="action" id="refreshBtn" type="button">
+      ↻ Refresh
+    </button>
+  </div>
+
+  <div class="stats">
+    <span id="photoCount">Loading photos...</span>
+    <span>SHRADDHANAND HOUSE</span>
+  </div>
+
+  <section id="gallery" aria-live="polite">
+    <div class="status">
+      <strong>Loading Gallery...</strong>
+      Please wait while we fetch your photos.
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div>SHRADDHANAND HOUSE • ANNUAL SPORTS MEET 2026–27</div>
+  <div>Memories • Moments • Team Spirit</div>
+</footer>
+
+<div
+  class="viewer"
+  id="viewer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Photo viewer"
+>
+  <div class="viewer-top">
+    <span class="viewer-name" id="viewerName"></span>
+
+    <div class="viewer-actions">
+      <button class="action" id="viewerDownload" type="button">
+        ↓ Download
+      </button>
+
+      <button class="action" id="closeViewer" type="button">
+        ✕ Close
+      </button>
+    </div>
+  </div>
+
+  <div class="viewer-content">
+    <img id="viewerImg" src="" alt="Selected sports photo">
+  </div>
+</div>
+
+<script>
+const OWNER = "amans2423";
+const REPO = "SHRADDHANAND-HOUSE";
+const BRANCH = "main";
+const FOLDER = "SHRADDHANAND HOUSE";
+
+const gallery = document.getElementById("gallery");
+const search = document.getElementById("search");
+const photoCount = document.getElementById("photoCount");
+const refreshBtn = document.getElementById("refreshBtn");
+
+const viewer = document.getElementById("viewer");
+const viewerImg = document.getElementById("viewerImg");
+const viewerName = document.getElementById("viewerName");
+const viewerDownload = document.getElementById("viewerDownload");
+const closeViewer = document.getElementById("closeViewer");
+
+let allPhotos = [];
+let visiblePhotos = [];
+let currentIndex = 0;
+
+const imageExtensions = /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i;
+
+function showStatus(title, message) {
+  gallery.innerHTML = "";
+
+  const box = document.createElement("div");
+  box.className = "status";
+
+  const heading = document.createElement("strong");
+  heading.textContent = title;
+
+  const detail = document.createElement("div");
+  detail.textContent = message;
+
+  box.append(heading, detail);
+  gallery.appendChild(box);
+}
+
+function photoUrl(path) {
+  return "https://raw.githubusercontent.com/" +
+    OWNER + "/" + REPO + "/" + BRANCH + "/" +
+    path.split("/").map(encodeURIComponent).join("/");
+}
+
+async function loadPhotos() {
+  refreshBtn.disabled = true;
+  refreshBtn.textContent = "Loading...";
+  photoCount.textContent = "Loading photos...";
+
+  showStatus(
+    "Loading Gallery...",
+    "Fetching photos from GitHub."
+  );
+
+  try {
+    const apiUrl =
+      `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
+
+    const response = await fetch(apiUrl, {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      if (response.status === 404) {
+        throw new Error(
+          "Repository or branch not found. Check the repository name " +
+          "and make sure the main branch exists."
+        );
+      }
+
+      if (response.status === 403) {
+        throw new Error(
+          "GitHub API rate limit reached. Please wait and refresh."
+        );
+      }
+
+      throw new Error("GitHub returned error " + response.status + ".");
+    }
+
+    const data = await response.json();
+
+    if (data.truncated) {
+      throw new Error(
+        "GitHub returned an incomplete file list. Try again later."
+      );
+    }
+
+    const prefix = FOLDER + "/";
+
+    allPhotos = (data.tree || [])
+      .filter(item =>
+        item.type === "blob" &&
+        item.path.startsWith(prefix) &&
+        imageExtensions.test(item.path)
+      )
+      .map(item => ({
+        name: item.path.split("/").pop(),
+        path: item.path,
+        url: photoUrl(item.path)
+      }))
+      .sort((a, b) =>
+        a.name.localeCompare(b.name, undefined, {
+          numeric: true,
+          sensitivity: "base"
+        })
+      );
+
+    if (allPhotos.length === 0) {
+      showStatus(
+        "No Photos Found",
+        "Check that photos are inside the exact folder: " +
+        FOLDER + ". Ensure the repository is public and the folder " +
+        "name matches exactly."
+      );
+
+      photoCount.textContent = "0 photos";
+      return;
+    }
+
+    renderPhotos();
+
+  } catch (error) {
+    showStatus("Unable to Load Photos", error.message);
+    photoCount.textContent = "Gallery unavailable";
+
+  } finally {
+    refreshBtn.disabled = false;
+    refreshBtn.textContent = "↻ Refresh";
+  }
+}
+
+function renderPhotos() {
+  const query = search.value.trim().toLowerCase();
+
+  visiblePhotos = allPhotos.filter(photo =>
+    photo.name.toLowerCase().includes(query)
+  );
+
+  photoCount.textContent =
+    `${visiblePhotos.length} photo${visiblePhotos.length === 1 ? "" : "s"} found` +
+    ` • ${allPhotos.length} total`;
+
+  gallery.innerHTML = "";
+
+  if (visiblePhotos.length === 0) {
+    showStatus("No Matching Photos", "Try another filename.");
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+
+  visiblePhotos.forEach((photo, index) => {
+    const card = document.createElement("article");
+    card.className = "photo-card";
+
+    const openButton = document.createElement("button");
+    openButton.className = "photo-open";
+    openButton.type = "button";
+    openButton.setAttribute("aria-label", "View " + photo.name);
+
+    const img = document.createElement("img");
+    img.src = photo.url;
+    img.alt = photo.name;
+    img.loading = "lazy";
+    img.decoding = "async";
+
+    img.addEventListener("error", () => {
+      img.alt = "Unable to load " + photo.name;
+      img.style.objectFit = "contain";
+    }, { once: true });
+
+    openButton.appendChild(img);
+    openButton.addEventListener("click", () => openViewer(index));
+
+    const info = document.createElement("div");
+    info.className = "photo-info";
+
+    const name = document.createElement("div");
+    name.className = "photo-name";
+    name.textContent = photo.name;
+
+    const download = document.createElement("button");
+    download.className = "download";
+    download.type = "button";
+    download.textContent = "↓ Download Photo";
+    download.addEventListener("click", () => downloadPhoto(photo));
+
+    info.append(name, download);
+    card.append(openButton, info);
+    fragment.appendChild(card);
+  });
+
+  gallery.appendChild(fragment);
+}
+
+async function downloadPhoto(photo) {
+  try {
+    const response = await fetch(photo.url);
+
+    if (!response.ok) {
+      throw new Error("Download failed");
+    }
+
+    const blob = await response.blob();
+    const objectUrl = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = objectUrl;
+    link.download = photo.name;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+
+  } catch (error) {
+    // Fallback if the browser blocks cross-origin downloads.
+    window.open(photo.url, "_blank", "noopener");
+  }
+}
+
+function openViewer(index) {
+  currentIndex = index;
+
+  const photo = visiblePhotos[currentIndex];
+  if (!photo) return;
+
+  viewerImg.src = photo.url;
+  viewerName.textContent = photo.name;
+
+  viewer.classList.add("active");
+  document.body.style.overflow = "hidden";
+
+  closeViewer.focus();
+}
+
+function hideViewer() {
+  viewer.classList.remove("active");
+  viewerImg.src = "";
+  document.body.style.overflow = "";
+}
+
+closeViewer.addEventListener("click", hideViewer);
+
+viewer.addEventListener("click", event => {
+  if (event.target === viewer) hideViewer();
+});
+
+viewerDownload.addEventListener("click", () => {
+  const photo = visiblePhotos[currentIndex];
+  if (photo) downloadPhoto(photo);
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") hideViewer();
+
+  if (!viewer.classList.contains("active")) return;
+
+  if (
+    event.key === "ArrowRight" &&
+    currentIndex < visiblePhotos.length - 1
+  ) {
+    openViewer(currentIndex + 1);
+  }
+
+  if (event.key === "ArrowLeft" && currentIndex > 0) {
+    openViewer(currentIndex - 1);
+  }
+});
+
+search.addEventListener("input", renderPhotos);
+refreshBtn.addEventListener("click", loadPhotos);
+
+loadPhotos();
+</script>
+
+</body>
+</html>
